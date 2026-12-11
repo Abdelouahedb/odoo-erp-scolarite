@@ -1,0 +1,25 @@
+# Secrets: never commit API keys
+.env
+*.key
+config/odoo.conf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Odoo / Docker runtime data
+odoo-data/
+pg-data/
+*.dump
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*.xlsx
+
+# Local AI assistant notes (not published)
+CLAUDE.md
+.claude/
