@@ -1,0 +1,41 @@
+<odoo>
+  <record id="group_professor" model="res.groups">
+    <field name="name">Scolarité ENSIASD / Professeur</field>
+  </record>
+  <record id="rule_prof_teacher" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant teacher</field>
+    <field name="model_id" ref="model_ens_teacher" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('partner_id', '=', user.partner_id.id)]</field>
+  </record>
+  <record id="rule_prof_student" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant student</field>
+    <field name="model_id" ref="model_ens_student" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('grade_ids.course_id.teacher_id.partner_id', '=', user.partner_id.id)]</field>
+  </record>
+  <record id="rule_prof_course" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant course</field>
+    <field name="model_id" ref="model_ens_course" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('teacher_id.partner_id', '=', user.partner_id.id)]</field>
+  </record>
+  <record id="rule_prof_grade" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant grade</field>
+    <field name="model_id" ref="model_ens_grade" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('course_id.teacher_id.partner_id', '=', user.partner_id.id)]</field>
+  </record>
+  <record id="rule_prof_assessment" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant assessment</field>
+    <field name="model_id" ref="model_ens_assessment" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('course_id.teacher_id.partner_id', '=', user.partner_id.id)]</field>
+  </record>
+  <record id="rule_prof_schedule" model="ir.rule">
+    <field name="name">Scolarité • périmètre enseignant schedule</field>
+    <field name="model_id" ref="model_ens_schedule" />
+    <field name="groups" eval="[(4,ref('group_professor'))]" />
+    <field name="domain_force">[('course_id.teacher_id.partner_id', '=', user.partner_id.id)]</field>
+  </record>
+</odoo>

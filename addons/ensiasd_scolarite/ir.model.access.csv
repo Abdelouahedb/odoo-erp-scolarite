@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_track,ens.track,model_ens_track,base.group_system,1,0,0,0
+access_student,ens.student,model_ens_student,base.group_system,1,0,0,0
+access_teacher,ens.teacher,model_ens_teacher,base.group_system,1,0,0,0
+access_course,ens.course,model_ens_course,base.group_system,1,0,0,0
+access_schedule,ens.schedule,model_ens_schedule,base.group_system,1,0,0,0
+access_assessment,ens.assessment,model_ens_assessment,base.group_system,1,0,0,0
+access_grade,ens.grade,model_ens_grade,base.group_system,1,1,0,0
+access_prof_track,prof.track,model_ens_track,group_professor,1,0,0,0
+access_prof_teacher,prof.teacher,model_ens_teacher,group_professor,1,0,0,0
+access_prof_student,prof.student,model_ens_student,group_professor,1,0,0,0
+access_prof_course,prof.course,model_ens_course,group_professor,1,1,0,0
+access_prof_grade,prof.grade,model_ens_grade,group_professor,1,1,0,0
+access_prof_assessment,prof.assessment,model_ens_assessment,group_professor,1,0,0,0
+access_prof_schedule,prof.schedule,model_ens_schedule,group_professor,1,0,0,0

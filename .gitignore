@@ -23,3 +23,20 @@ Thumbs.db
 # Local AI assistant notes (not published)
 CLAUDE.md
 .claude/
+
+# Données de travail et configurations privées
+*.dpapi
+*.bak
+*.log
+*.xlsx
+*.sql
+*.pdf
+*.zip
+*.local.json
+**/private/
+scripts/Preparation/
+scripts/Nettoyage-final/
+data/raw/*
+data/clean/*
+data/rejects/*
+!**/.gitkeep

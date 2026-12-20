@@ -1,0 +1,417 @@
+<odoo>
+  <menuitem id="root" name="Scolarité ENSIASD" groups="base.group_system,ensiasd_scolarite.group_professor" sequence="20" />
+  <record id="list_track" model="ir.ui.view">
+    <field name="name">ens.track.list</field>
+    <field name="model">ens.track</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="name" string="Libellé" />
+      </list>
+    </field>
+  </record>
+  <record id="action_track" model="ir.actions.act_window">
+    <field name="name">Filières</field>
+    <field name="res_model">ens.track</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_track" parent="root" name="Filières" action="action_track" groups="base.group_system" />
+  <record id="list_student" model="ir.ui.view">
+    <field name="name">ens.student.list</field>
+    <field name="model">ens.student</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="cne" string="CNE" />
+        <field name="name" string="Libellé" />
+        <field name="track_id" string="Filière" />
+        <field name="partner_id" string="Contact" groups="base.group_system" />
+        <field name="birthday" string="Naissance" optional="hide" />
+        <field name="email_source" string="Courriel" optional="hide" />
+        <field name="phone_source" string="Téléphone" optional="hide" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_student" model="ir.actions.act_window">
+    <field name="name">Étudiants</field>
+    <field name="res_model">ens.student</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_student" parent="root" name="Étudiants" action="action_student" />
+  <record id="list_teacher" model="ir.ui.view">
+    <field name="name">ens.teacher.list</field>
+    <field name="model">ens.teacher</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="code" string="Code" />
+        <field name="name" string="Libellé" />
+        <field name="partner_id" string="Contact" groups="base.group_system" />
+        <field name="email_source" string="Courriel" optional="hide" />
+        <field name="phone_source" string="Téléphone" optional="hide" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_teacher" model="ir.actions.act_window">
+    <field name="name">Professeurs</field>
+    <field name="res_model">ens.teacher</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_teacher" parent="root" name="Professeurs" action="action_teacher" groups="base.group_system" />
+  <record id="list_course" model="ir.ui.view">
+    <field name="name">ens.course.list</field>
+    <field name="model">ens.course</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="code" string="Code" />
+        <field name="name" string="Libellé" />
+        <field name="teacher_id" string="Professeur" />
+        <field name="track_id" string="Filière" />
+        <field name="semester" string="Semestre" />
+        <field name="hours" string="Heures" />
+        <field name="channel_id" string="Cours" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_course" model="ir.actions.act_window">
+    <field name="name">Modules</field>
+    <field name="res_model">ens.course</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_course" parent="root" name="Modules" action="action_course" />
+  <record id="list_schedule" model="ir.ui.view">
+    <field name="name">ens.schedule.list</field>
+    <field name="model">ens.schedule</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="course_id" string="Module" />
+        <field name="weekday" string="Jour" />
+        <field name="start_time" string="Début" />
+        <field name="end_time" string="Fin" />
+        <field name="room_id" string="Salle" />
+        <field name="kind" string="Type" />
+        <field name="cohort" string="Groupe" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_schedule" model="ir.actions.act_window">
+    <field name="name">Horaires</field>
+    <field name="res_model">ens.schedule</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_schedule" parent="root" name="Horaires" action="action_schedule" />
+  <record id="list_assessment" model="ir.ui.view">
+    <field name="name">ens.assessment.list</field>
+    <field name="model">ens.assessment</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="kind" string="Type" />
+        <field name="course_id" string="Module" />
+        <field name="exam_date" string="Date" />
+        <field name="start_time" string="Début" />
+        <field name="room_id" string="Salle" />
+        <field name="supervisor_ids" string="Surveillance" widget="many2many_tags" groups="base.group_system" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_assessment" model="ir.actions.act_window">
+    <field name="name">Évaluations</field>
+    <field name="res_model">ens.assessment</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_assessment" parent="root" name="Évaluations" action="action_assessment" />
+  <record id="list_grade" model="ir.ui.view">
+    <field name="name">ens.grade.list</field>
+    <field name="model">ens.grade</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="has_cc" column_invisible="1" />
+        <field name="has_exam" column_invisible="1" />
+        <field name="student_id" string="Étudiant" />
+        <field name="course_id" string="Module" />
+        <field name="state" string="État" widget="badge" decoration-success="state == 'checked'" decoration-warning="state == 'review'" decoration-info="state == 'pending'" decoration-danger="state == 'absent'" />
+        <field name="cc" string="Contrôle" invisible="not has_cc" />
+        <field name="exam" string="Examen" invisible="not has_exam" />
+        <field name="result" string="Résultat" />
+        <field name="origin" string="Source" />
+        <field name="quality" string="Origine" />
+        <field name="reason" string="Justification" optional="hide" />
+      </list>
+    </field>
+  </record>
+  <record id="action_grade" model="ir.actions.act_window">
+    <field name="name">Notes</field>
+    <field name="res_model">ens.grade</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_grade" parent="root" name="Notes" action="action_grade" />
+  <record id="form_track" model="ir.ui.view">
+    <field name="name">ens.track.form</field>
+    <field name="model">ens.track</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="0">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <notebook>
+            <page string="Étudiants">
+              <field name="student_ids" readonly="1" />
+            </page>
+            <page string="Modules">
+              <field name="course_ids" readonly="1" />
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_student" model="ir.ui.view">
+    <field name="name">ens.student.form</field>
+    <field name="model">ens.student</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="0">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <group>
+            <group string="Informations">
+              <field name="cne" string="CNE" readonly="1" />
+              <field name="track_id" string="Filière" readonly="1" />
+              <field name="birthday" string="Naissance" readonly="1" />
+              <field name="phone_source" string="Téléphone" readonly="1" />
+            </group>
+            <group string="Détails">
+              <field name="partner_id" string="Contact" readonly="1" groups="base.group_system" />
+              <field name="email_source" string="Courriel" readonly="1" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Notes">
+              <field name="grade_ids" readonly="1" />
+            </page>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_teacher" model="ir.ui.view">
+    <field name="name">ens.teacher.form</field>
+    <field name="model">ens.teacher</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="0">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <group>
+            <group string="Informations">
+              <field name="code" string="Code" readonly="1" />
+              <field name="partner_id" string="Contact" readonly="1" groups="base.group_system" />
+              <field name="phone_source" string="Téléphone" readonly="1" />
+            </group>
+            <group string="Détails">
+              <field name="email_source" string="Courriel" readonly="1" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Modules">
+              <field name="course_ids" readonly="1" />
+            </page>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_course" model="ir.ui.view">
+    <field name="name">ens.course.form</field>
+    <field name="model">ens.course</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="1">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <group>
+            <group string="Informations">
+              <field name="code" string="Code" readonly="1" />
+              <field name="teacher_id" string="Professeur" readonly="1" />
+              <field name="semester" string="Semestre" readonly="1" />
+              <field name="channel_id" string="Cours" readonly="1" />
+            </group>
+            <group string="Détails">
+              <field name="track_id" string="Filière" readonly="1" />
+              <field name="hours" string="Heures" readonly="1" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Horaires">
+              <field name="schedule_ids" readonly="1" />
+            </page>
+            <page string="Évaluations">
+              <field name="assessment_ids" readonly="1" />
+            </page>
+            <page string="Notes">
+              <field name="grade_ids" readonly="1" />
+            </page>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+            <page string="Contenu pédagogique">
+              <field name="syllabus" placeholder="Objectifs, chapitres et ressources du module" />
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_schedule" model="ir.ui.view">
+    <field name="name">ens.schedule.form</field>
+    <field name="model">ens.schedule</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="0">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <group>
+            <group string="Informations">
+              <field name="course_id" string="Module" readonly="1" />
+              <field name="start_time" string="Début" readonly="1" />
+              <field name="room_id" string="Salle" readonly="1" />
+              <field name="cohort" string="Groupe" readonly="1" />
+            </group>
+            <group string="Détails">
+              <field name="weekday" string="Jour" readonly="1" />
+              <field name="end_time" string="Fin" readonly="1" />
+              <field name="kind" string="Type" readonly="1" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_assessment" model="ir.ui.view">
+    <field name="name">ens.assessment.form</field>
+    <field name="model">ens.assessment</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="0">
+        <sheet>
+          <h1>
+            <field name="name" readonly="1" />
+          </h1>
+          <group>
+            <group string="Informations">
+              <field name="kind" string="Type" readonly="1" />
+              <field name="exam_date" string="Date" readonly="1" />
+              <field name="room_id" string="Salle" readonly="1" />
+            </group>
+            <group string="Détails">
+              <field name="course_id" string="Module" readonly="1" />
+              <field name="start_time" string="Début" readonly="1" />
+              <field name="supervisor_ids" string="Surveillance" widget="many2many_tags" readonly="1" groups="base.group_system" />
+            </group>
+          </group>
+          <notebook>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="form_grade" model="ir.ui.view">
+    <field name="name">ens.grade.form</field>
+    <field name="model">ens.grade</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" edit="1">
+        <sheet>
+          <h1>
+            <field name="student_id" readonly="1" />
+          </h1>
+          <group>
+            <group string="Évaluation">
+              <field name="course_id" string="Module" readonly="1" />
+              <field name="state" string="État" readonly="0" />
+              <field name="result" string="Résultat" readonly="1" />
+            </group>
+            <group string="Composantes sur 20">
+              <field name="has_cc" string="Contrôle renseigné" />
+              <field name="cc" string="Contrôle" invisible="not has_cc" />
+              <field name="has_exam" string="Examen renseigné" />
+              <field name="exam" string="Examen" invisible="not has_exam" />
+            </group>
+          </group>
+          <p>Résultat = 40 % du contrôle + 60 % de l’examen. Une case décochée indique une note manquante. Un zéro doit être renseigné.</p>
+          <notebook>
+            <page string="Traçabilité Excel">
+              <group>
+                <field name="origin" readonly="1" />
+                <field name="quality" readonly="1" />
+                <field name="reason" readonly="1" />
+                <field name="write_uid" readonly="1" />
+                <field name="write_date" readonly="1" />
+              </group>
+            </page>
+          </notebook>
+          <p groups="ensiasd_scolarite.group_professor">Toute note complète modifiée passe en attente de validation administrative.</p>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>
