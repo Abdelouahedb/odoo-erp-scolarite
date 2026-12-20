@@ -38,3 +38,7 @@ Sur la copie neutralisée ensiasd_final_rehearsal_01, définir ENS_DIR sur le ch
     runpy.run_path(os.path.join(os.environ["ENS_DIR"], "import_test.py"), init_globals={"env": env})
 
 Sur une copie déjà migrée, utiliser test_roles.py de la même façon. Les modifications de notes effectuées par les tests sont annulées. Le scénario vérifie notamment les accès de huit enseignants et de deux étudiants, les notes hors limites et la validation après modification. Les résultats ne démontrent pas une mise en production ni la disponibilité permanente du service Gemini.
+
+## Tests de la fonction de résumé
+
+Avec Python d’Odoo, exécuter `python scripts/test_resume.py -v`. Cinq tests couvrent un fichier invalide, une page sans texte, une clé absente, un quota dépassé et une référence de page incorrecte. Les réponses HTTP sont simulées. Aucun appel à Gemini ni aucune clé réelle ne sont nécessaires.
