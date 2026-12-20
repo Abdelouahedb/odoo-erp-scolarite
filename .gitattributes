@@ -1,1 +1,5 @@
+# Conserver les octets vérifiés par l’installateur Windows.
 addons/** -text
+windows/Fix_Odoo/files.json -text
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

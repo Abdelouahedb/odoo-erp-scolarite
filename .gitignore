@@ -1,7 +1,11 @@
 # Secrets: never commit API keys
 .env
 *.key
-config/odoo.conf
+odoo.conf
+.env.*
+!.env.example
+*.pem
+*.pfx
 
 # Python
 __pycache__/
@@ -20,11 +24,7 @@ Thumbs.db
 .idea/
 ~$*.xlsx
 
-# Local AI assistant notes (not published)
-CLAUDE.md
-.claude/
-
-# Données de travail et configurations privées
+# Fichiers privés et résultats locaux
 *.dpapi
 *.bak
 *.log
@@ -36,7 +36,6 @@ CLAUDE.md
 **/private/
 scripts/Preparation/
 scripts/Nettoyage-final/
-data/raw/*
-data/clean/*
-data/rejects/*
-!**/.gitkeep
+data/
+.ruff_cache/
+.pytest_cache/

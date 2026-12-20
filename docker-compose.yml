@@ -3,7 +3,7 @@ services:
     image: postgres:16
     environment:
       POSTGRES_USER: odoo
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
       POSTGRES_DB: postgres
     volumes:
       - pg-data:/var/lib/postgresql/data
@@ -12,11 +12,11 @@ services:
     image: odoo:19.0
     depends_on: [db]
     ports:
-      - "8069:8069"
+      - "127.0.0.1:8069:8069"
     environment:
       HOST: db
       USER: odoo
-      PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+      PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans .env}
     volumes:
       - odoo-data:/var/lib/odoo
       - ./addons:/mnt/extra-addons
